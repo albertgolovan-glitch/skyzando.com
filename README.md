@@ -70,6 +70,8 @@ The results are in `build/reg`. To run only some of them, name them: `bash test/
 - The game was called Bonebound at first. Saved progress still uses names such as `bonebound-profile` in the browser.
   Keep them, or players lose their levels.
 - `BOT_LEVEL` makes all bots harder or easier.
+- `src/stay.js` keeps players in the match on a phone: it catches the back swipe and writes the running match down every few
+  seconds, so the lobby can offer "Back to your match". Change `MATCH_KIND` when a kept match no longer fits the game.
 - Screens must work with a phone held upright and sideways, so sizes use `cqw`/`cqh` and `@container`.
 - The people are already made. To make them again, put the [MakeHuman](https://github.com/makehumancommunity/makehuman)
   source (commit `a8bc2d5`) in `tools/people/makehuman/src` and the unpacked Debian package `makehuman-data` 1.1.1-1 in

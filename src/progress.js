@@ -111,6 +111,6 @@ function finishRun(won, left){ // counts the match once and says what it was wor
   profile.xp += gained; s.matches++; if(won) s.wins++; if(place<=10) s.top10++; s.elims += n('elim'); s.best = s.best ? Math.min(s.best,place) : place; s.most = Math.max(s.most,n('elim')); s.seconds += seconds; s.chests += n('chest'); s.damage += Math.round(n('damage'));
   profile.last.unshift({ place, elims:n('elim'), xp:gained, mode:profile.mode }); profile.last.length = Math.min(8,profile.last.length);
   const after = levelOf(profile.xp);
-  saveProfile(); clearTimeout(keepSoon); keepThere();
+  saveProfile(); clearTimeout(keepSoon); keepThere(); forgetMatch();
   return run.result = { won, place, seconds, elims:n('elim'), rows, gained, before, after, gifts:ALL_ITEMS.filter(o=>o.level>before.level && o.level<=after.level) };
 }

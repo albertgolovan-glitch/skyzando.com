@@ -30,6 +30,8 @@ skill|node test/skill.js $F
 endlookD|node test/endlook.js $F build/shots/endD.png 1280 720 desk
 endlookP|node test/endlook.js $F build/shots/endP.png 750 342 phone
 boot|node test/boot.js $F
+back|node test/back.js $F phone
+backdesk|node test/back.js $F desk
 bootplain|env NOPEOPLE=1 node test/boot.js $F
 L
 [ -n "$1" ] && grep -E "^($1)\|" build/reg/list > build/reg/list2 || cp build/reg/list build/reg/list2

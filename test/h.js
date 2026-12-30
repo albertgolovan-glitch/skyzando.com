@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const fs=require('fs');
 const THREE_SRC=fs.readFileSync(__dirname+'/../node_modules/three/build/three.module.js');
 async function turnedPage(p,turn,size,resize){
-  await p.addInitScript(t=>{try{localStorage.setItem('bonebound-turn',String(t))}catch(e){}},turn);
+  await p.addInitScript(t=>{try{localStorage.setItem('bonebound-turn',String(t));localStorage.setItem('skyzando-turn-side','1')}catch(e){}},turn);
   const out=(x,y)=>turn>0?[size()[0]-y,x]:[y,size()[1]-x]; exports.toScreen=out;
   const tap=p.touchscreen.tap.bind(p.touchscreen); p.touchscreen.tap=(x,y)=>tap(...out(x,y));
   for(const n of ['move','click']){ const f=p.mouse[n].bind(p.mouse); p.mouse[n]=(x,y,o)=>f(...out(x,y),o); }

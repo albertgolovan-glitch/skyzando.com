@@ -102,6 +102,7 @@ function askForMatch(e){
   if(e && e.detail>0) $('startBtn').blur(); // otherwise the space bar would press it again
   ensureAudio();
   if(lobby.search) return stopSearch();
+  if(lobby.back) return backToMatch();
   lobby.trial = null; wear();
   if(SEARCH_TIME<=0) return beginMatch();
   lobby.search = { t:0, joined:1+lobby.crowd }; showTab('play'); startEl.classList.add('searching'); blip(420,640,0.12,0.07);
@@ -165,8 +166,8 @@ function settingsInto(box){
   else if(touchMode && window.top===window && !navigator.standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)) box.append(make('div',{ class:'lb-hold' }, make('span',{},'Full screen'), make('small',{},'In Safari tap Share, then Add to Home Screen, and start the game from there. Your level starts again at 1 there.')));
   if(!document.body.matches('.touch.tall,.turned')) return; // only where the game has to turn the picture itself
   const side = pic.turn!==0, choice = (label,on,to)=>make('button',{ type:'button', 'aria-pressed':String(on), onclick:()=>turnPicture(to) }, label);
-  box.append(make('div',{ class:'lb-hold' }, make('span',{},'Screen'), make('div',{ class:'lb-seg', role:'group', 'aria-label':'How you hold the phone' }, choice('Upright',!side,0), choice('Sideways',side,turnWish || 1)),
-    side ? make('button',{ type:'button', class:'lb-ghost', onclick:()=>turnPicture(-turnWish) }, 'Upside down? Flip it') : make('small',{},'The wide picture, like a video. Works even when your phone is locked upright.')));
+  box.append(make('div',{ class:'lb-hold' }, make('span',{},'Screen'), make('div',{ class:'lb-seg', role:'group', 'aria-label':'How you hold the phone' }, choice('Upright',!side,0), choice('Sideways',side,turnWish || -1)),
+    side ? make('div',{ class:'lb-flip' }, make('small',{},pic.turn<0 ? 'The top of the phone goes on the right' : 'Pushing forward may close the game this way round'), make('button',{ type:'button', class:'lb-ghost', onclick:()=>turnPicture(-turnWish) }, 'Flip')) : make('small',{},'The wide picture, like a video. Works even when your phone is locked upright.')));
 }
 
 /* ---- a phone's browser hides its bars during a match, where it can and the player wants it ---- */
@@ -182,10 +183,10 @@ function showTurn(){
   if(paused) settingsInto($('pauseSettings')); if(lobby.on && lobby.tab==='controls') settingsInto($('lbSettings'));
 }
 function turnPicture(to){
-  turnWish = to; try { localStorage.setItem(TURN_STORE, String(to)); } catch(err){}
+  turnWish = to; try { localStorage.setItem(TURN_STORE, String(to)); localStorage.setItem(TURN_CHOSEN, '1'); } catch(err){}
   releaseTouches(); lobby.drag = null; fitView(); showTurn(); (startEl.querySelector('.lb-turn[data-turn="'+(pic.turn ? 0 : 1)+'"]')).focus({ preventScroll:true });
 }
-startEl.querySelectorAll('.lb-turn').forEach(b=>b.addEventListener('click', ()=>turnPicture(+b.dataset.turn && (turnWish || 1))));
+startEl.querySelectorAll('.lb-turn').forEach(b=>b.addEventListener('click', ()=>turnPicture(+b.dataset.turn && (turnWish || -1))));
 window.addEventListener('resize', showTurn); // after fitView: a phone or window that turned the page itself
 
 /* ---- little pictures: every item is photographed once, with you as the model ---- */
@@ -242,6 +243,7 @@ function showPlay(){
   if(next) box.replaceChildren(picture(next.kind,next.id,next.rarity), make('span',{}, make('small',{},`Reward at level ${next.level}`), make('b',{},next.name), make('small',{},KIND_NAMES[next.kind])));
   $('lbModes').replaceChildren(...Object.keys(MODES).map(m=>make('button',{ type:'button', 'aria-pressed':String(profile.mode===m), onclick:()=>{ profile.mode = m; saveProfile(true); showPlay(); blip(600); } }, MODES[m].name)));
   const m = MODES[profile.mode]; $('lbNote').textContent = m.note+(m.xp===1 ? '' : `, ${m.xp>1 ? '+' : '−'}${Math.round(Math.abs(m.xp-1)*100)}% XP`);
+  offerBack();
 }
 const KIND_NAMES = { outfit:'Outfit', chute:'Parachute', emote:'Emote' }, hexOf = n=>'#'+n.toString(16).padStart(6,'0');
 function tile(item, chosen, act, extra){ return make('button',{ type:'button', class:'lb-tile '+(item.rarity||'common')+(extra||''), 'aria-pressed':String(chosen), onclick:act }, picture(item.kind,item.id,item.rarity), make('span',{},item.name)); }

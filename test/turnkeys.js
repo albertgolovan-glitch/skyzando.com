@@ -6,7 +6,7 @@ const {open}=require('./h.js');
  const part=process.argv[4]||'1';const R={},ok=(n,v,i)=>{R[n]=v?'ok':'FAIL '+JSON.stringify(i??null);console.log(R[n],n)};const still=on=>p.evaluate(on=>{const r=__t.renderer;r._r=r._r||r.render;r.render=on?()=>{}:r._r},on);const shot=async n=>{await still(false);await wait(900);await p.screenshot({path:out+'-'+n+'.png'});await still(true)};await still(true);const pic=()=>p.evaluate(()=>({...__t.ev('pic'),cw:__t.renderer.domElement.clientWidth,ch:__t.renderer.domElement.clientHeight,asp:__t.ev('camera.aspect')}));
  const mid=async(sel,n=0)=>{const r=await p.locator(sel).nth(n).boundingBox();return r&&[r.x+r.width/2,r.y+r.height/2,r]};const tap=async(sel,n)=>{const m=await mid(sel,n);if(!m)throw new Error('not there '+sel);await p.touchscreen.tap(m[0],m[1]);await wait(150)};
  let a=await pic();ok('starts upright',a.turn===0&&a.w===390,a);
- await tap('.lb-turn[data-turn="1"]');a=await pic();ok('button turns the picture',a.turn===1&&a.w===664&&a.h===390&&a.cw===664&&a.ch===390&&a.asp>1.6,a);
+ await tap('.lb-turn[data-turn="1"]');a=await pic();ok('forward is not the back swipe',a.turn===-1,a);await p.evaluate(()=>__t.ev('turnPicture(1)'));await wait(200);a=await pic();ok('button turns the picture',a.turn===1&&a.w===664&&a.h===390&&a.cw===664&&a.ch===390&&a.asp>1.6,a);
  const top=await mid('.lb-logo');ok('its top lies at the right edge',top[0]>340&&top[1]<120,top);
  if(part==='3'){ await tap('.lb-turn[data-turn="0"]');a=await pic();ok('Upright in the lobby bar',a.turn===0,a);await tap('[data-tab=locker]');await wait(300);const m=await mid('#lbItems canvas',3);await swipe(m[0],m[1],0,-150,14);await wait(500);ok('upright: locker scrolls from a picture',(await p.evaluate(()=>document.getElementById('lbItems').scrollTop))>40);await tap('[data-tab=controls]');await wait(200);const s=await mid('#lbSettings input');await swipe(s[2].x+s[2].width*.78,s[1],-s[2].width*.4,0);const v=await p.evaluate(()=>__t.ev('profile.sound'));ok('upright: slider follows',v<.55&&v>.2,v);}
  else if(part==='1'){
@@ -25,7 +25,7 @@ const {open}=require('./h.js');
  await tap('#pauseSettings .lb-ghost');a=await pic();ok('flip',a.turn===-1,a);await shot(3);
  await tap('#pauseSettings [aria-label="How you hold the phone"] button',0);a=await pic();ok('upright from the pause menu',a.turn===0&&a.w===390,a);
  await tap('#pauseSettings [aria-label="How you hold the phone"] button',1);a=await pic();ok('and sideways again',a.turn!==0&&a.w===664,a);const turned=a.turn;
- await tap('#resumeBtn');ok('match goes on',await p.evaluate(()=>__t.ev('playing()')));
+ await p.evaluate(()=>{__t.ev('fillWish=false');return document.fullscreenElement&&document.exitFullscreen()});await wait(300);await tap('#resumeBtn');ok('match goes on',await p.evaluate(()=>__t.ev('playing()')));
  // the phone does turn the page
  await p.setViewportSize({width:664,height:390});await wait(500);a=await pic();ok('a phone that turns itself: plain wide picture',a.turn===0&&a.w===664&&!(await p.evaluate(()=>document.body.classList.contains('turned'))),a);
  await tap('#tPause');ok('no turn buttons then',await p.evaluate(()=>!document.querySelector('#pauseSettings .lb-hold:has([aria-label="How you hold the phone"])')));await p.setViewportSize({width:390,height:664});await wait(500);
