@@ -1,0 +1,7 @@
+// watch the bots after being eliminated. node spect.js file outPrefix w h frames every startAt [phone]
+const {open}=require('./h.js');
+(async()=>{const [,,file,out,w,h,frames,every,at,ph]=process.argv;const phone=ph==='phone';const {b,p,errs}=await open(file,{w:+w,h:+h,phone,rafOff:true,keepQuality:true});
+ console.log(await p.evaluate(at=>{const t=__t,P=t.player;window.real=t.renderer.render.bind(t.renderer);t.renderer.render=()=>{};window.clock=t.lastTime;document.getElementById('overlay-start').style.display='none';t.startMatch();t.skipDrop();P.landedAt=-99;
+  window.play=sec=>{for(let i=0;i<Math.round(sec*60);i++){clock+=1000/60;t.animate(clock)}};P.position.set(-250,0,150);play(at);P.shield=0;t.applyDamage(P,500,t.bots.find(b=>b.alive));play(.3);return 'alive '+t.aliveCount+' player '+P.alive},+at));
+ for(let i=0;i<+frames;i++){const s=await p.evaluate(e=>{play(e);real(__t.scene,__t.camera);const c=__t.camera.position,n=__t.bots.filter(b=>b.alive).sort((a,b)=>c.distanceTo(a.position)-c.distanceTo(b.position))[0];return n?`${n.name} ${n.mind.plan.name} ${n.grounded?'':'JUMP'} ${c.distanceTo(n.position).toFixed(0)}m alive ${__t.aliveCount}`:'-'},+every);console.log(i,s);await p.waitForTimeout(40);await p.screenshot({path:`${out}-${String(i).padStart(2,'0')}.png`})}
+ console.log('errors',errs);await b.close()})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1)});

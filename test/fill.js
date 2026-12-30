@@ -1,0 +1,7 @@
+// full screen on a phone: on with Play, off by choice and it stays off, back on in the pause menu
+const {open}=require('./h.js');(async()=>{const {b,p,errs}=await open(process.argv[2],{w:390,h:664,phone:true,search:true});const ok=(n,v)=>console.log(v?'ok  ':'FAIL',n),full=()=>p.evaluate(()=>!!document.fullscreenElement),wait=ms=>p.waitForTimeout(ms);await wait(1500);
+ const pick=(box,n)=>p.tap(`${box} [aria-label="Full screen in a match"] button:nth-child(${n})`);
+ await p.tap('[data-tab=controls]');await wait(200);await pick('#lbSettings',2);await wait(200);ok('Off is kept',await p.evaluate(()=>localStorage.getItem('bonebound-full')==='0'&&document.querySelector('#lbSettings [aria-label="Full screen in a match"] button:nth-child(2)').getAttribute('aria-pressed')==='true'));
+ await p.tap('[data-tab=play]');await wait(200);await p.tap('#startBtn');await wait(600);ok('Play leaves the bars alone',!(await full()));
+ await p.waitForFunction(()=>__t.matchStarted,null,{timeout:30000,polling:200});await wait(800);await p.tap('#tPause');await wait(300);await pick('#pauseSettings',1);await wait(500);ok('On in the pause menu',await full());
+ await p.tap('#resumeBtn');await wait(300);ok('match goes on',await p.evaluate(()=>!__t.ev('paused')));await p.evaluate(()=>document.exitFullscreen());await wait(300);ok('leaving full screen does not stop the match',await p.evaluate(()=>!__t.ev('paused')&&!__t.gameOver));console.log('errors',errs);await b.close()})().catch(e=>{console.log('CRASH',e.message.slice(0,400));process.exit(1)});

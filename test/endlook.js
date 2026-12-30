@@ -1,0 +1,4 @@
+// the end screens after a real defeat: node endlook.js file out w h phone|desk
+const {open}=require('./h.js');(async()=>{const [,,file,out,w,h,k]=process.argv;const {b,p,errs}=await open(file,{w:+w,h:+h,phone:k==='phone',seed:{v:1,at:9,xp:230,look:{outfit:'farmhand',body:0,style:'beard',skin:2,hair:4,chute:'issue',emote:'cheer'}}});
+await p.evaluate(()=>{const t=__t;window.real=t.renderer.render;t.renderer.render=()=>{};t.startMatch();t.skipDrop();t.run.counts={chest:5,damage:640};t.elapsed=312;for(const b of t.bots.slice(0,2))t.applyDamage(b,999,t.player);for(const b of t.bots.slice(2,12))t.applyDamage(b,999,t.bots[19]);t.applyDamage(t.player,999,t.bots[15]);t.renderer.render=real});
+await p.waitForTimeout(5200);await p.screenshot({path:out});console.log('errors',errs);await b.close()})().catch(e=>{console.log('CRASH',e.message);process.exit(1)});

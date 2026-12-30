@@ -1,0 +1,7 @@
+// where the loading time goes: FILE
+const h=require('./h.js');const {chromium}=require('playwright');const L=chromium.launch.bind(chromium);let cdp;
+chromium.launch=async o=>{const b=await L(o),n=b.newPage.bind(b);b.newPage=async q=>{const p=await n(q);cdp=await p.context().newCDPSession(p);await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:1000});await cdp.send('Profiler.start');return p};return b};
+(async()=>{const {b,p}=await h.open(process.argv[2],{w:800,h:450});const {profile}=await cdp.send('Profiler.stop');const src=require('fs').readFileSync(process.argv[2],'utf8').split('\n');
+ const by={},kids={},node=new Map(profile.nodes.map(n=>[n.id,n]));const self=new Map();profile.samples.forEach((s,i)=>self.set(s,(self.get(s)||0)+(profile.timeDeltas[i]||0)));const par=new Map();for(const n of profile.nodes)for(const c of n.children||[])par.set(c,n.id);
+ const incl={};for(const [id,t] of self){const n=node.get(id),f=n.callFrame;const k=f.functionName+' :'+(f.lineNumber+1);by[k]=(by[k]||0)+t;const seen=new Set();for(let q=id;q;q=par.get(q)){const g=node.get(q).callFrame,kk=(g.functionName||'(anon)')+' :'+(g.lineNumber+1);if(!seen.has(kk)){seen.add(kk);incl[kk]=(incl[kk]||0)+t}}}
+ const show=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,+process.argv[3]||26).map(([k,v])=>(v/1000).toFixed(0).padStart(6)+' ms  '+k).join('\n');console.log('SELF\n'+show(by)+'\nWITH ITS CALLS\n'+show(incl));await b.close()})();

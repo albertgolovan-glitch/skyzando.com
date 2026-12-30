@@ -1,0 +1,11 @@
+// small and large map: FILE OUT W H phone|desk ; TURN env
+const {open}=require('./h.js');(async()=>{const [,,file,out,W,H,ph]=process.argv;const {b,p,errs}=await open(file,{w:+W,h:+H,phone:ph==='phone',dpr:ph==='phone'?2:1,rafOff:true});const T=process.env.TURN?'t':'';
+ const go=(ev)=>p.evaluate(ev);const name=out.split('/').pop();const log=(...a)=>console.log(name,...a);const step=n=>p.evaluate(n=>{const t=__t,R=t.renderer,real=R.render;window.__n=window.__n||1e5;for(let k=0;k<n;k++){window.__n+=33;R.render=k===n-1?real:()=>{};t.animate(window.__n)}R.render=real},n);
+ await go(()=>{__t.startMatch()});if(process.argv[7]==='fly'){await step(20);await p.screenshot({path:out+'-fly.png'});
+ const box=await go(()=>{const r=__t.ev('boxOf(document.getElementById("minimapWrap"))');return [(r.left+r.right)/2,(r.top+r.bottom)/2]});
+ if(ph==='phone')await p.touchscreen.tap(...box);else await p.keyboard.press('KeyM');await step(2);log('big open',await go(()=>!document.getElementById('bigMap').hidden));await p.screenshot({path:out+'-big.png'});
+ if(ph==='phone')await p.touchscreen.tap(+W/2,+H/2);else await p.keyboard.press('KeyM');await p.waitForTimeout(50);await step(2);log('big closed',await go(()=>document.getElementById('bigMap').hidden),'paused',await go(()=>__t.ev('paused')));return b.close()}
+ await go(()=>{const t=__t;t.skipDrop();const P=t.player;P.hp=1e6;P.position.set(-60,t.getGroundY(-60,-300),-300);for(const b of t.bots)b.position.set(400,0,0)});await step(70);await p.screenshot({path:out+'-near.png'});
+ log('label',await go(()=>document.getElementById('placeName').innerText.replace(/\n/g,' / ')+' '+document.getElementById('placeName').className));
+ await go(()=>{const t=__t,P=t.player;P.position.set(-150,t.getGroundY(-150,40),40)});await step(100);await go(()=>{const t=__t,P=t.player;P.position.set(-190,t.getGroundY(-190,70),70);P.yaw=1});await step(30);await p.screenshot({path:out+'-auto.png'});
+ log('label',await go(()=>document.getElementById('placeName').innerText.replace(/\n/g,' / ')+' '+document.getElementById('placeName').className),'cost ms',await go(()=>{const t=__t,E=t.ev;const a=performance.now();for(let i=0;i<60;i++)E('updateMinimap(0.016)');return ((performance.now()-a)/60).toFixed(2)}),errs.slice(0,3));await b.close()})().catch(e=>{console.log('CRASH',e.message.slice(0,600));process.exit(1)});

@@ -1,1 +1,73 @@
 # skyzando.com
+
+**Skyzando** is a 3D battle royale that runs in the browser. You jump out of a plane onto an island of five worlds
+(winter, spring, summer, autumn and desert) and try to be the last of 30 fighters standing. It has cars and planes to
+drive, houses to search, a lobby with outfits and quests, and works with keyboard and mouse or by touch.
+
+## Play it on your own computer
+
+You need [Node.js](https://nodejs.org) and Python 3.
+
+```bash
+npm install
+```
+
+```bash
+npm run play
+```
+
+Then open <http://localhost:8080>.
+
+## Make the website
+
+```bash
+npm run site
+```
+
+This makes `build/site` (the whole website, ready for any host that serves plain files) and `build/site.zip` (the same,
+packed). To get the right address into the preview picture and the "page not found" page, make it with the site's address:
+
+```bash
+python3 site/make.py build/index.html people build/my-site https://example.com
+```
+
+## What is where
+
+| Folder | What it holds |
+| --- | --- |
+| `src/` | The game: `game.html` and the parts that `build.py` puts into it |
+| `people/` | Bodies, faces, clothes and hair, loaded by the game |
+| `site/` | Makes the website: icons, preview picture, fonts, `make.py` |
+| `test/` | Tests and picture tools that play the game in a browser |
+| `tools/` | Draws the map (`map.js`) and makes the files in `people/` |
+
+`build/` and `node_modules/` are made on your computer and are not saved here.
+
+## Test it
+
+The tests need [Playwright](https://playwright.dev) with Chromium.
+
+```bash
+npm test
+```
+
+The results are in `build/reg`. To run only some of them, name them: `bash test/all.sh 't1|layout'`.
+
+## Good to know when changing the game
+
+- The game was called Bonebound at first. Saved progress still uses names such as `bonebound-profile` in the browser.
+  Keep them, or players lose their levels.
+- `BOT_LEVEL` makes all bots harder or easier.
+- Screens must work with a phone held upright and sideways, so sizes use `cqw`/`cqh` and `@container`.
+- The people are already made. To make them again, put the [MakeHuman](https://github.com/makehumancommunity/makehuman)
+  source (commit `a8bc2d5`) in `tools/people/makehuman/src` and the unpacked Debian package `makehuman-data` 1.1.1-1 in
+  `tools/people/makehuman/deb`. Then, in `tools/people`, run `python3 pack.py` and `node lod.mjs`
+  (needs numpy, scipy and Pillow).
+
+## Made with
+
+- [three.js](https://threejs.org) 0.160.1, MIT licence
+- [Barlow Condensed](https://github.com/jpt/barlow), SIL Open Font License 1.1
+- Bodies, clothes and hair from [MakeHuman](http://www.makehumancommunity.org), CC0
+
+The full licence texts are in the website's `licenses.txt`.

@@ -1,0 +1,4 @@
+const {open}=require('./h.js');
+(async()=>{const [,,file,out,w,h,ph]=process.argv;const {b,p,errs}=await open(file,{w:+w,h:+h,phone:ph==='phone',rafOff:true});
+ const r=await p.evaluate(()=>{const t=__t,r={};document.getElementById('overlay-start').style.display='none';t.startMatch();t.skipDrop();t.player.landedAt=-99;t.elapsed=60;for(let i=0;i<5;i++)t.applyDamage(t.bots[i],999,t.bots[10]);t.bots[10].name='CaptainToast';t.player.shield=0;const at=t.inTruce?t.inTruce(t.player):null;t.applyDamage(t.player,999,t.bots[10]);r.text=document.getElementById('endTitle').textContent+' | '+document.getElementById('endSubtitle').textContent;r.shown=getComputedStyle(document.getElementById('overlay-end')).display;t.renderer.render(t.scene,t.camera);return r});
+ await p.screenshot({path:out});console.log(JSON.stringify(r),errs);await b.close()})();

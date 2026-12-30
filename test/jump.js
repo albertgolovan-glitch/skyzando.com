@@ -1,0 +1,11 @@
+const {open}=require('./h.js');
+(async()=>{const {b,p,errs}=await open(process.argv[2],{w:750,h:342,phone:true,dpr:1});
+ const cdp=await p.context().newCDPSession(p);
+ await p.touchscreen.tap(...await p.locator('#startBtn').boundingBox().then(r=>[r.x+r.width/2,r.y+r.height/2]));await p.waitForTimeout(300);
+ await p.evaluate(()=>{__t.renderer.render=()=>{};__t.player.hp=__t.player.maxHp=1e6;__t.bots.forEach(b=>b.alive=false);
+  window.__log=[];const P=__t.player;setInterval(()=>__log.push([+__t.elapsed.toFixed(2),+(P.position.y-__t.getGroundY(P.position.x,P.position.z)).toFixed(2),P.grounded,+P.vy.toFixed(1)]),40)});
+ await p.waitForTimeout(200);
+ const r=await p.locator('#tJump').boundingBox();
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:1,x:r.x+r.width/2,y:r.y+r.height/2}]});
+ await p.waitForTimeout(120);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(900);
+ console.log((await p.evaluate(()=>__log)).map(x=>x.join(' ')).join('\n'));console.log(errs);await b.close()})();

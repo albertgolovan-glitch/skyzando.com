@@ -1,0 +1,14 @@
+const {open}=require('./h.js');
+(async()=>{const {b,p,errs}=await open(process.argv[2],{w:750,h:342,phone:true,dpr:1});
+ const cdp=await p.context().newCDPSession(p);const T=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([id,x,y])=>({id,x,y}))});
+ const c=async s=>{const r=await p.locator(s).boundingBox();return[r.x+r.width/2,r.y+r.height/2]};
+ await p.touchscreen.tap(...await c('#startBtn'));await p.waitForTimeout(300);
+ await p.evaluate(()=>{__t.renderer.render=()=>{};__t.player.hp=__t.player.maxHp=1e6;__t.bots.forEach(b=>b.alive=false);window.__log=[];
+  for(const n of ['pointerdown','pointerup','pointercancel'])addEventListener(n,e=>__log.push(n+' id'+e.pointerId+' '+(e.target.id||e.target.className)),true);
+  const P=__t.player;setInterval(()=>__log.push([+__t.elapsed.toFixed(2),+(P.position.y-__t.getGroundY(P.position.x,P.position.z)).toFixed(2),P.grounded?'ground':'AIR',P.sprinting?'sprint':'-'].join(' ')),60)});
+ const S1=[1,150,256],S2=[1,150,180];
+ await T('touchStart',[S1]);await T('touchMove',[S2]);await p.waitForTimeout(400);
+ const s=await c('.slot[data-slot="1"]'),j=await c('#tJump');
+ await T('touchStart',[S2,[3,...s]]);await p.waitForTimeout(60);await T('touchMove',[S2]);await p.waitForTimeout(80);
+ await p.evaluate(()=>__log.push('--- jump finger down'));await T('touchStart',[S2,[3,...j]]);await p.waitForTimeout(400);await T('touchMove',[S2]);await p.waitForTimeout(500);await T('touchEnd',[]);
+ console.log((await p.evaluate(()=>__log)).join('\n'));console.log(errs);await b.close()})();

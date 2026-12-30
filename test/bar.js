@@ -1,0 +1,1 @@
+const {open}=require('./h.js');(async()=>{const [,,f,o,w,h]=process.argv;const {b,p,errs}=await open(f,{w:+w,h:+h,phone:+w<1000,dpr:1});await p.waitForTimeout(2500);await p.screenshot({path:o});console.log(errs);await b.close()})()

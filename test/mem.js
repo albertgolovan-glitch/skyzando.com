@@ -1,0 +1,4 @@
+const {open}=require('./h.js');
+(async()=>{const [,,file]=process.argv;const {b,p,errs}=await open(file,{w:640,h:360,rafOff:true,keepQuality:true});const c=await p.context().newCDPSession(p);
+ await p.evaluate(()=>{const t=__t;document.getElementById('overlay-start').style.display='none';t.startMatch();t.skipDrop();t.animate(1e4)});await c.send('HeapProfiler.enable');await c.send('HeapProfiler.collectGarbage');await p.waitForTimeout(300);await c.send('HeapProfiler.collectGarbage');
+ console.log(file.split('/').pop(),await p.evaluate(()=>{let bytes=0;const seen=new Set();__t.scene.traverse(o=>{const g=o.geometry;if(!g||seen.has(g)||!o.isSkinnedMesh)return;seen.add(g);for(const a of [...Object.values(g.attributes),g.index])if(a&&a.array&&!seen.has(a.array)){seen.add(a.array);bytes+=a.array.byteLength}});return {heapMB:Math.round(performance.memory.usedJSHeapSize/1e6),peopleMB:Math.round(bytes/1e6)}}));await b.close()})();

@@ -1,0 +1,17 @@
+{
+  "name": "skyzando",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 3D battle royale that runs in the browser",
+  "scripts": {
+    "game": "python3 build.py && node --check build/check.mjs",
+    "site": "npm run game && rm -rf build/site build/site.zip && python3 site/make.py build/index.html people build/site",
+    "play": "npm run site && python3 -m http.server 8080 --directory build/site",
+    "test": "npm run game && bash test/all.sh"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "5.2.8",
+    "meshoptimizer": "1.3.0",
+    "three": "0.160.1"
+  }
+}

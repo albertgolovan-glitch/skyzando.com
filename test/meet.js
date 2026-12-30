@@ -1,0 +1,9 @@
+// a street with people about: node meet.js file out.png w h
+const {open}=require('./h.js');
+(async()=>{const [,,file,out,w,h]=process.argv;const {b,p,errs}=await open(file,{w:+w,h:+h,rafOff:true,keepQuality:true});
+ await p.evaluate(()=>{const t=__t,T=t.THREE;document.getElementById('overlay-start').style.display='none';t.startMatch();t.skipDrop();document.getElementById('hud').style.display='none';
+  let best=null;for(const H of t.houses||[])for(let a=0;a<6.28;a+=.5){const x=H.x+Math.cos(a)*16,z=H.z+Math.sin(a)*16;let v=0;for(let k=0;k<=14;k+=2){const X=x-Math.sin(a+1.5)*0-Math.cos(a)*k*.6,Z=z-Math.sin(a)*k*.6;v+=Math.abs(t.getGroundY(X,Z)-t.getGroundY(x,z))}if(t.houseAt&&t.houseAt(x,z))v+=50;if(!best||v<best.v)best={x,z,a,v}}
+  const P=t.player;P.position.set(best.x,t.getGroundY(best.x,best.z),best.z);P.yaw=Math.atan2(Math.cos(best.a),Math.sin(best.a));P.pitch=-.03;P.inventory=[{kind:'weapon',key:'rifle',ammo:5,rarity:'rare'},null,null,null,null];P.activeSlot=1;t.switchSlot(0);
+  const S=Math.sin(P.yaw),C=Math.cos(P.yaw),keys=['rifle','sword','bow','shotgun','hammer','crossbow','axe'];let now=1e4;const real=t.renderer.render;t.renderer.render=()=>{};
+  for(let k=0;k<50;k++){t.fixedUpdate(1/60);P.hp=100;t.bots.forEach((q,i)=>{if(i>6){q.position.y=-60;return}const d=3+i*1.3,s=(i%2?1:-1)*(.7+i*.35);q.position.set(P.position.x-S*d+C*s,0,P.position.z-C*d-S*s);q.position.y=t.getGroundY(q.position.x,q.position.z);q.yaw=P.yaw+Math.PI+(i%2?.5:-.5);q.pitch=0;const f=i%3?0:8;q.vel.x=-Math.sin(q.yaw)*f;q.vel.z=-Math.cos(q.yaw)*f;q.grounded=true;q.rig.userData.walk=.2*i;t.setHeld(q.rig,keys[i]);q.inventory[0]={kind:'weapon',key:keys[i],ammo:5,rarity:'common'};q.activeSlot=0;t.animateFighter(q,1/60);q.rig.visible=true});if(k===49)t.renderer.render=real;t.animate(now+=16)}});
+ await p.screenshot({path:out});console.log('errors',errs);await b.close()})().catch(e=>{console.log('CRASH',e.message);process.exit(1)});

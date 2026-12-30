@@ -1,0 +1,6 @@
+// how often does this kind of player win? node wins.js file kind skill seconds
+const {open}=require('./h.js');const fs=require('fs');
+(async()=>{const [,,file,kind,skill,budget]=process.argv;const t0=Date.now();const {b,p,errs}=await open(file,{rafOff:true});const src=fs.readFileSync(__dirname+'/pilot.in.js','utf8');const G=[];
+ while(Date.now()-t0<+budget*1000){if(G.length){await p.goto('http://game.test/');await p.waitForFunction(()=>window.__t,null,{polling:100,timeout:60000})}await p.evaluate(src);G.push(await p.evaluate(([k,s])=>playMatch(k,s,330),[kind,+skill]))}
+ const m=f=>G.reduce((a,g)=>a+f(g),0)/G.length,o={kind,skill:+skill,matches:G.length,won:G.filter(g=>g.won).length,avgPlace:+m(g=>g.place).toFixed(1),myKills:+m(g=>g.byMe).toFixed(1),botsKilledByOthers:+m(g=>g.byFighters).toFixed(1),botsLostToStorm:+m(g=>g.storm).toFixed(1),sec:Math.round(m(g=>g.sec)),tick:+m(g=>g.tick).toFixed(2),places:G.map(g=>g.place).join(' '),deaths:G.filter(g=>g.death).map(g=>`${g.death.gun}@${g.death.dist}m skill ${g.death.skill}${g.death.sawKiller?'':g.death.saw?' (busy with another)':' (unseen)'} near ${g.death.near} t${g.sec}`)};
+ console.log(JSON.stringify(o),errs.slice(0,3));fs.appendFileSync(__dirname+'/wins.log',JSON.stringify({file:file.split('/').pop(),...o,games:G})+'\n');await b.close()})().catch(e=>{console.log('CRASH',e.message);process.exit(1)});

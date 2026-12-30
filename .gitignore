@@ -1,0 +1,18 @@
+# installed packages and everything that can be made again
+node_modules/
+build/
+__pycache__/
+*.log
+test/many-*.txt
+
+# the MakeHuman download (see README) and what is made from it on the way
+tools/people/makehuman/
+tools/people/raw.json
+tools/people/*.png
+
+# never save keys or passwords
+.env
+.env.*
+*.pem
+*.key
+.wrangler/

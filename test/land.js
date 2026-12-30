@@ -1,0 +1,11 @@
+// frame by frame: own touchdown in the view of the player, and a bot landing 13 m away
+const {open}=require('./h.js');
+(async()=>{const [,,file,out,what]=process.argv;const {b,p,errs}=await open(file,{w:720,h:420,rafOff:true,keepQuality:true});const names=[];
+ await p.evaluate(()=>{const t=__t;window.real=t.renderer.render.bind(t.renderer);t.renderer.render=()=>{};window.clock=t.lastTime;window.play=(sec)=>{for(let i=0;i<Math.round(sec*60);i++){clock+=1000/60;t.animate(clock)}};window.snap=()=>real(t.scene,t.camera);document.getElementById('overlay-start').style.display='none';t.startMatch();play(1.5)});
+ const shot=async n=>{await p.evaluate(()=>snap());await p.waitForTimeout(50);await p.screenshot({path:`${out}-${n}.png`});names.push(`${out}-${n}.png`)};
+ // a flat open place
+ await p.evaluate(()=>{const g=__t.getGroundY,cl=(x,z)=>__t.chestObjs.every(c=>Math.hypot(c.x-x,c.z-z)>9);let best=null;for(let x=-180;x<180;x+=8)for(let z=-180;z<180;z+=8){if(Math.hypot(x+130,z+90)<95||!cl(x,z))continue;let v=0;for(let a=0;a<6.3;a+=.8)for(const r of[7,14])v=Math.max(v,Math.abs(g(x+Math.cos(a)*r,z+Math.sin(a)*r)-g(x,z)));if(!best||v<best.v)best={x,z,v}}window.spot=best;__t.dropAction();play(.2);__t.dropAction();play(.8);const P=__t.player;P.position.set(best.x,g(best.x,best.z)+(6),best.z);P.vel.x=P.vel.z=0;P.yaw=0;P.pitch=.12});
+ if(what==='own'){await p.evaluate(()=>{const P=__t.player;__t.keys.KeyW=true;let n=0;while(P.air&&n++<900)play(1/60)});await shot('a0');for(const [n,d] of [['a1',.1],['a2',.13],['a3',.17],['a4',.25],['a5',.5]]){await p.evaluate(d=>play(d),d);await shot(n)}}
+ else{await p.evaluate(()=>{const P=__t.player,g=__t.getGroundY;let n=0;while(P.air&&n++<900)play(1/60);play(1.2);const B=__t.bots[0];while(B.air==='plane')play(1/60);__t.openChute&&B.air==='fall'&&__t.openChute(B);play(.8);B.spot={x:P.position.x+1.5,z:P.position.z-12};B.position.set(B.spot.x,g(B.spot.x,B.spot.z)+5.5,B.spot.z);B.vel.x=B.vel.z=0;B.yaw=2.4;P.pitch=-.02;window.B=B;play(.15)});await shot('b0');
+  await p.evaluate(()=>{let n=0;while(B.air&&n++<900)play(1/60);play(.12)});await shot('b1');for(const [n,d] of [['b2',.4],['b3',.5],['b4',.7],['b5',1.0]]){await p.evaluate(d=>play(d),d);await shot(n)}}
+ console.log(what,errs);await b.close()})().catch(e=>{console.log('CRASH',e.message);process.exit(1)});

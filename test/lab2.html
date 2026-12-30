@@ -1,0 +1,14 @@
+<!DOCTYPE html><body style="margin:0"><script type="module">
+import * as THREE from 'http://game.test/three.js'; window.THREE=THREE;
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z),lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const BONES=[['hips',-1,0,0.95,0],['spine',0,0,0.12,0],['chest',1,0,0.16,0],['neck',2,0,0.26,-0.012],['head',3,0,0.085,0.004],['armR',2,-0.177,0.186,-0.005],['foreR',5,0,-0.28,0],['handR',6,0,-0.255,0],['armL',2,0.177,0.186,-0.005],['foreL',8,0,-0.28,0],['handL',9,0,-0.255,0],['thighR',0,-0.093,-0.02,0],['shinR',11,0,-0.43,0],['footR',12,0,-0.415,0],['thighL',0,0.093,-0.02,0],['shinL',14,0,-0.43,0],['footL',15,0,-0.415,0]];
+/*FIGURE*/
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fb4c4);const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.05,50);scene.add(new THREE.HemisphereLight(0xcfe0f0,0x6a5c48,1.6));const sun=new THREE.DirectionalLight(0xfff0d8,3.0);sun.position.set(2,3.2,3.5);scene.add(sun);
+await loadFolk();
+const pal=(o={})=>{const c=h=>{const k=new THREE.Color(h);return[k.r,k.g,k.b]};const d={skin:0xffffff,lip:0,hair:0x4d3322,top:0x3f62a8,trim:0x24365c,shirt:0xb9ad98,legs:0x4d4a40,boots:0x3a2c22,sole:0x141210,leather:0x4e3726,pack:0x5a5138,metal:0x88837a,white:0xffffff,iris:0x5a3a22,black:0x0a0806,glove:0x333333,hat:0x2c3a55,...o};return 'skin lip hair top trim shirt legs boots sole leather pack metal white iris black glove hat'.split(' ').map(k=>c(d[k]))};
+window.lab={THREE,scene,cam,r,closeHand,smallBones,folk:()=>folk,clear(){for(const o of [...scene.children])if(o.userData.p)scene.remove(o)},
+ add(o){const who={g:'M',heavy:0,face:0,skinLayer:9,hat:null,...o,palette:pal(o.paint)};const gs=folkGeometry(who,o.parts);const {list,by,skeleton}=folkBones(who.g);const m=new THREE.SkinnedMesh(gs[o.lod||0],o.lod?folkFar:folkNear);m.bind(skeleton,new THREE.Matrix4());const g=new THREE.Group();g.add(list[0],m);g.position.set(o.x||0,0,o.z||0);g.rotation.y=o.turn||0;g.userData.p=1;scene.add(g);
+  if(!o.bind){smallBones(by);closeHand(by,'R',o.grip||0);closeHand(by,'L',o.grip||0)}else for(const s of ['R','L']){} if(o.pose)o.pose(by,THREE);g.updateMatrixWorld(true);return by},
+ look(x,y,z,tx,ty,tz,fov){cam.fov=fov||30;cam.updateProjectionMatrix();cam.position.set(x,y,z);cam.lookAt(tx,ty,tz);r.render(scene,cam)}};
+</script>

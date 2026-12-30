@@ -1,0 +1,12 @@
+// awkward views: landing in the lake, looking back at the sea, skyline from the ground
+const {open}=require('./h.js');
+(async()=>{const [,,file,out,what]=process.argv;const {b,p,errs}=await open(file,{w:1000,h:560,rafOff:true,keepQuality:true});const log=[];
+ await p.evaluate(()=>{const t=__t;window.real=t.renderer.render.bind(t.renderer);t.renderer.render=()=>{};window.clock=t.lastTime;window.play=(sec)=>{for(let i=0;i<Math.round(sec*60);i++){clock+=1000/60;t.animate&&t.animate(clock)}};window.snap=()=>real(t.scene,t.camera)});
+ const shot=async n=>{await p.evaluate(()=>snap());await p.waitForTimeout(60);await p.screenshot({path:`${out}-${n}.png`})};
+ if(what==='lake'){await p.evaluate(()=>{document.getElementById('overlay-start').style.display='none';__t.startMatch();play(2);__t.dropAction();play(.3);const P=__t.player;P.position.set(-128,40,-60);P.vel.x=P.vel.z=0;P.yaw=0;P.pitch=.25;play(1.5)});await shot('lake1');
+  log.push(await p.evaluate(()=>{const P=__t.player;let n=0;while(P.air&&n++<3000)play(1/60);play(.8);return {y:+P.position.y.toFixed(1),hp:P.hp,x:Math.round(P.position.x),z:Math.round(P.position.z)}}));await shot('lake2');
+  log.push(await p.evaluate(()=>{const P=__t.player;P.pitch=-.35;__t.keys.KeyW=true;let n=0;while(P.position.y<-1&&n++<60*30)play(1/60);const swim=0;play(.5);return {secondsToWalkOut:+(n/60).toFixed(1),y:+P.position.y.toFixed(1)}}));await shot('lake3')}
+ if(what==='back'){await p.evaluate(()=>{document.getElementById('overlay-start').style.display='none';__t.startMatch();play(1.6);__t.player.yaw+=Math.PI;__t.player.pitch=.35;play(.2)});await shot('back');await p.evaluate(()=>{__t.player.yaw+=Math.PI/2;__t.player.pitch=.05;play(3)});await shot('side')}
+ if(what==='ground'){await p.addStyleTag({content:'#hud,.overlay{display:none!important}'});await p.evaluate(()=>{const t=__t,c=t.camera;t.startMatch();t.updateMist(0,0);c.children.forEach(o=>o.visible=false);if(t.plane)t.plane.visible=false;t.sun.position.set(55,95,28);t.sun.target.position.set(0,0,0);t.sun.target.updateMatrixWorld();c.position.set(60,t.getGroundY(60,40)+1.7,40);c.lookAt(200,16,60);c.updateMatrixWorld()});await shot('ground1');await p.evaluate(()=>{const t=__t,c=t.camera;c.position.set(200,t.getGroundY(200,-20)+1.7,-20);c.lookAt(290,40,-40);c.updateMatrixWorld()});await shot('ground2')}
+ if(what==='start'){await shot('start')}
+ console.log(what,JSON.stringify(log),errs);await b.close()})().catch(e=>{console.log('CRASH',e.message);process.exit(1)});

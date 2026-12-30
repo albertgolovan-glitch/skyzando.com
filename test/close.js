@@ -1,0 +1,9 @@
+// one fighter close up in a pose, several angles: node close.js file out key "opts" ...
+const {open}=require('./h.js');
+(async()=>{const [,,file,out,...list]=process.argv;const {b,p,errs}=await open(file,{w:1500,h:760,rafOff:true,keepQuality:true});
+ await p.evaluate(list=>{const t=__t,T=t.THREE,D=1/60;document.getElementById('overlay-start').style.display='none';t.startMatch();t.skipDrop();for(const e of document.body.children)if(e.tagName!=='CANVAS')e.style.visibility='hidden';
+  const n=list.length;t.bots.forEach((b,i)=>{if(i>=n){b.position.set(0,-50,0);b.rig.position.copy(b.position);return}const [key,o='{}',yaw='2.6']=list[i].split('|'),q=eval('('+o+')');b.yaw=+yaw;b.pitch=q.pitch||0;const s=Math.sin(b.yaw),c=Math.cos(b.yaw),f=q.f||0,l=q.l||0;b.vel.x=-s*f-c*l;b.vel.z=-c*f+s*l;b.grounded=!q.y;b.position.set((i-(n-1)/2)*1.25,120+(q.y||0),0);b.headroom=q.low||9;
+   b.inventory=[{kind:t.WEAPONS[key]?'weapon':'heal',key,ammo:5,rarity:'common'},null,null,null,null];b.activeSlot=0;t.setHeld(b.rig,key);b.mind.draw=q.draw??-1;b.mind.foe=q.aim||q.swing?{f:t.player,seen:true,at:0}:null;b.mind.use=null;b.mind.plan={name:'fight'};b.lastShotAt=-99;
+   for(let k=0;k<90;k++){b.swingActive=!!q.swing;b.swingTimer=q.swing||0;b.cooldownTimer=0;b.rig.userData.walk=q.ph??.1;t.animateFighter(b,D)}(b.rig.userData.body||[]).forEach((m,i)=>m.visible=!i);b.rig.position.copy(b.position)});
+  t.player.rig.visible=false;const cam=new T.PerspectiveCamera(20,1500/760,.1,900);cam.position.set(0,121.35,Math.max(3.2,n*1.75));cam.lookAt(0,121.0,0);t.scene.fog=null;t.sun.position.set(80,240,120);t.sun.target.position.set(0,120,0);t.sun.target.updateMatrixWorld();t.renderer.render(t.scene,cam)},list);
+ await p.waitForTimeout(100);await p.screenshot({path:out});console.log('errors',errs);await b.close()})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1)});

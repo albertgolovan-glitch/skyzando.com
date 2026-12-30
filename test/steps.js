@@ -1,0 +1,4 @@
+// how long one step of the world takes: FILE [turns]
+const {open}=require('./h.js');(async()=>{const {b,p,errs}=await open(process.argv[2],{w:640,h:360,rafOff:true});
+ console.log(await p.evaluate(()=>{const t=__t,E=t.ev,P=t.player;E('houses.forEach(netOf)');t.startMatch();const out={};const run=(name,n)=>{const T=[];for(let i=0;i<n;i++){P.hp=1e9;const a=performance.now();E('matchElapsed+=1/60');t.fixedUpdate(1/60);T.push(performance.now()-a)}T.sort((a,b)=>a-b);out[name]=[T.reduce((a,b)=>a+b)/n,T[n*.99|0],T[n-1]].map(v=>+v.toFixed(2)).join(' / ')};
+  run('drop',60*32);P.air=null;run('40-80s',60*45);run('80-140s',60*55);out.alive=t.bots.filter(b=>b.alive).length;const m=performance.memory;out.heap=Math.round(m.usedJSHeapSize/1e6)+'MB';return JSON.stringify(out)}),errs);await b.close()})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1)});

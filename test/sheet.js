@@ -1,0 +1,3 @@
+// several pictures on one sheet
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const [,,out,cols,width,...f]=process.argv;const b=await chromium.launch();const p=await b.newPage({viewport:{width:+width,height:400}});
+ await p.setContent(`<body style="margin:0;background:#222;color:#fff;font:13px sans-serif"><div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:4px">`+f.map(x=>`<div>${x.split('/').pop()}<img style="width:100%;display:block" src="data:image/png;base64,${fs.readFileSync(x).toString('base64')}"></div>`).join('')+'</div>');await p.waitForTimeout(300);await p.screenshot({path:out,fullPage:true});await b.close()})();

@@ -1,0 +1,8 @@
+const {open}=require('./h.js');
+(async()=>{const {b,p,errs}=await open(process.argv[2],{rafOff:true});const T={runs:0,bots:0,lake:0,missed:0,maxMiss:0,maxLast:0,minGap:999,inRock:0,bad:0,out:[]};
+ for(let k=0;k<+process.argv[3];k++){if(k){await p.goto('http://game.test/');await p.waitForFunction(()=>window.__t,null,{polling:100})}
+ const r=await p.evaluate(()=>{const t=__t,all=[t.player,...t.bots];t.startMatch();let n=0,bad=0;const land=new Map();while(all.some(f=>f.air)&&n++<60*60){const w=all.map(f=>f.air);t.fixedUpdate(1/60);all.forEach((f,i)=>{if(w[i]&&!f.air)land.set(f,{x:f.position.x,z:f.position.z,t:n/60});if(!Number.isFinite(f.position.y)||(f.air&&f.air!=='plane'&&f.position.y<t.footY(f.position.x,f.position.z)-.5))bad++})}
+  const L=t.bots.map(b=>({...land.get(b),miss:Math.hypot(land.get(b).x-b.spot.x,land.get(b).z-b.spot.z)}));let gap=999;L.forEach((a,i)=>L.forEach((c,j)=>{if(j>i)gap=Math.min(gap,Math.hypot(a.x-c.x,a.z-c.z))}));
+  return {n:L.length,lake:L.filter(l=>Math.hypot(l.x-t.LAKE.x,l.z-t.LAKE.z)<t.LAKE.r+10&&t.getGroundY(l.x,l.z)<-1.1).length,missed:L.filter(l=>l.miss>8).length,maxMiss:Math.max(...L.map(l=>l.miss)),last:Math.max(...L.map(l=>l.t)),gap,bad}});
+ T.runs++;T.bots+=r.n;T.lake+=r.lake;T.missed+=r.missed;T.maxMiss=Math.max(T.maxMiss,r.maxMiss);T.maxLast=Math.max(T.maxLast,r.last);T.minGap=Math.min(T.minGap,r.gap);T.bad+=r.bad}
+ delete T.out;delete T.inRock;for(const k in T)T[k]=+T[k].toFixed(1);console.log(JSON.stringify(T),errs);await b.close()})().catch(e=>{console.log('CRASH',e.message);process.exit(1)});

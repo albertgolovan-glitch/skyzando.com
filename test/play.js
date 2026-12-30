@@ -1,0 +1,4 @@
+// a phone in a real running match, a picture per place: FILE OUT W H "x,z,yaw" ...
+const {open}=require('./h.js');(async()=>{const [,,file,out,W,H,...at]=process.argv;const {b,p,errs}=await open(file,{w:+W,h:+H,phone:true,dpr:2,rafOff:true});let i=0;await p.evaluate(()=>{__t.startMatch();__t.skipDrop()});
+ for(const a of at){await p.evaluate(a=>{const t=__t,E=t.ev,[x,z,yaw,pitch=0]=a.split(',').map(Number),P=t.player,R=t.renderer,real=R.render;window.__n=window.__n||1e5;E('changeAir.done=false');for(let k=0;k<26;k++){P.hp=100;P.position.set(x,t.getGroundY(x,z),z);P.yaw=yaw;P.pitch=pitch;P.vy=0;window.__n+=33;R.render=k===25?real:()=>{};E('matchElapsed=22');t.animate(window.__n)}R.render=real},a);await p.screenshot({path:out+(i++)+'.png'})}
+ console.log(errs);await b.close()})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1)});

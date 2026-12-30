@@ -1,0 +1,10 @@
+// the match ends while sitting in something
+const {open}=require('./h.js');
+(async()=>{for(const [w,how] of [process.argv.slice(3)]){const {b,p,errs}=await open(process.argv[2],{w:900,h:500,rafOff:true});
+ const r=await p.evaluate(([w,how])=>{const t=__t,E=t.ev,out={};t.startMatch();t.skipDrop();const P=t.player,B=t.bots,V=E('vehicles'),keys=E('keys'),f1=v=>+v.toFixed(1);const step=n=>{for(let i=0;i<n;i++){E('matchElapsed+=1/60');t.fixedUpdate(1/60);E('updateCamera(1/60)')}};
+  for(const x of B){x.position.set(0,-60,470);x.alive=false;x.rig.visible=false} E('matchElapsed=60');const v=V.find(v=>w==='fly'?v.kind==='plane':v.plan.key==='roadster');
+  if(w==='car'){v.pos.set(50,t.getGroundY(50,28),28);v.yaw=-Math.PI/2;E('restVehicle')(v)} P.position.copy(v.pos);E('enterVehicle')(P,v);keys.KeyW=true;P.pitch=w==='fly'?-.2:0;step(w==='fly'?420:70);out.before=[!!P.ride,f1(v.high),document.body.className];const d=B[0];d.alive=true;d.hp=50;d.position.set(P.position.x+10,t.getGroundY(P.position.x+10,P.position.z),P.position.z);E('aliveCount=2');
+  if(how==='win')E('eliminateFighter')(d,P);else E('applyDamage')(P,999,d);
+  out.after=[E('gameOver'),!!P.ride,P.air,'over floor',f1(P.position.y-E('floorBelow')(P.position.x,P.position.z,P.position.y+.5)),document.body.className];
+  for(let i=0;i<100;i++){E('gameOver')||E('matchElapsed+=1/60');t.fixedUpdate(1/60);E('updateCamera(1/60)');E('drawVehicles(1/60)');for(const f of E('allFighters()'))E('animateFighter')(f,1/60);if(E('gameOver')){try{E('winnerCamera(1/60)')}catch(e){out.wc=e.message}}} out.pos=P.position.toArray().map(f1);out.cam=E('camera').position.toArray().map(f1);out.car=[v.wreck,v.gone,f1(v.far)];out.air=P.air;return out},[w,how]);
+ await p.waitForTimeout(300);await p.evaluate(()=>{__t.ev('renderer').render(__t.ev('scene'),__t.ev('camera'))});await p.screenshot({path:__dirname+`/../build/shots/end-${w}-${how}.png`});console.log(w,how,JSON.stringify(r),'errors',errs.slice(0,3));await b.close()}})().catch(e=>{console.log('CRASH',e.message.slice(0,900));process.exit(1)});
