@@ -253,7 +253,7 @@
   .lb-ghost:hover{background:rgba(70,50,28,.8);}
   .lb-go{position:absolute;right:24px;bottom:24px;width:330px;pointer-events:auto;}
   .lb-turn{display:none;pointer-events:auto;align-items:center;gap:8px;} .lb-turn .icon{width:22px;height:22px;} body.touch.tall:not(.turned) .lb-turn[data-turn="1"],body.turned .lb-turn[data-turn="0"]{display:inline-flex;}
-  .lb-hold{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;align-items:center;margin:6px 0 10px;font:700 18px/1.25 var(--show);text-align:left;} .lb-hold small{grid-column:2;font-size:15px;font-weight:600;color:var(--soft);} .lb-hold .lb-ghost{grid-column:2;width:auto;margin:4px 0 0;}
+  .lb-hold{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;align-items:center;margin:6px 0 10px;font:700 18px/1.25 var(--show);text-align:left;} .lb-hold small{grid-column:2;font-size:15px;font-weight:600;color:var(--soft);} .lb-flip{grid-column:2;display:flex;align-items:center;gap:12px;} .lb-flip small{flex:1;} .lb-box .lb-flip .lb-ghost,.lb-flip .lb-ghost{flex:none;width:auto;margin:0;}
   body.turned .overlay,body.turned .lb-scroll{touch-action:pan-x;} body.turned .lb-slider input{touch-action:none;} /* the finger's directions are those of the screen */
   .lb-seg{display:flex;gap:4px;padding:4px;background:var(--ink);border:1px solid var(--line);border-radius:10px;}
   .lb-seg button{flex:1;min-height:44px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--soft);font-weight:700;font-size:19px;cursor:pointer;}
@@ -262,6 +262,7 @@
   #lbSearch:empty{display:none;} .searching #lbNote,.searching #lbModes{display:none;}
   #startBtn{display:block;width:100%;height:92px;padding:0;border:0;border-radius:8px;cursor:pointer;color:#331b04;font-weight:800;font-style:italic;font-size:58px;letter-spacing:1px;background:linear-gradient(180deg,#ffe07a,#ffb52e 60%,#f79a1e);box-shadow:0 6px 0 #9c560f,0 14px 26px rgba(0,0,0,.4);transform:skewX(-5deg);transition:transform .1s,box-shadow .1s,filter .1s;}
   #startBtn:hover{filter:brightness(1.07);transform:skewX(-5deg) translateY(-2px);} #startBtn:active{transform:skewX(-5deg) translateY(4px);box-shadow:0 2px 0 #9c560f;}
+  .back #startBtn{font-size:35px;letter-spacing:0;} #againBtn{width:100%;margin-top:14px;} #againBtn[hidden],#lbModes[hidden]{display:none;}
   .searching #startBtn{height:64px;font-size:34px;color:var(--bone);background:rgba(24,17,10,.85);box-shadow:inset 0 0 0 2px rgba(255,243,220,.6);}
   .lb-side{position:absolute;right:20px;top:80px;bottom:20px;width:min(460px,46cqw);display:flex;flex-direction:column;overflow:hidden;}
   .lb-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px 16px 18px;scrollbar-width:thin;scrollbar-color:rgba(255,236,200,.4) transparent;}
@@ -315,7 +316,7 @@
     .lb-lvl{height:30px;font-size:20px;min-width:36px;} .lb-rank>div{width:78px;} .lb-rank small{font-size:13px;}
     .lb-quests{top:54px;left:12px;width:min(236px,32cqw);padding:8px 12px;font-size:15px;} .lb-card h3{font-size:18px;} .lb-quests ol{margin:0;} .lb-quests li{padding:4px 0;gap:2px 8px;} .lb-quests li b,.lb-quests li small{font-size:13px;} #lbNext{margin-top:4px;padding-top:6px;} #lbNext canvas{width:36px;height:43px;} #lbNext b{font-size:15px;} #lbNext small{font-size:13px;}
     .lb-plate{bottom:10px;gap:8px;} .lb-plate b{font-size:20px;} .lb-ghost{padding:0 12px;font-size:16px;}
-    .lb-go{right:14px;bottom:14px;width:min(230px,33cqw);} #lbNote,#lbSearch{font-size:15px;margin:5px 2px;} .lb-seg button{font-size:16px;padding:0 4px;} #startBtn{height:62px;font-size:38px;} .searching #startBtn{height:50px;font-size:26px;}
+    .lb-go{right:14px;bottom:14px;width:min(230px,33cqw);} #lbNote,#lbSearch{font-size:15px;margin:5px 2px;} .lb-seg button{font-size:16px;padding:0 4px;} #startBtn{height:62px;font-size:38px;} .searching #startBtn{height:50px;font-size:26px;} .back #startBtn{font-size:24px;} #againBtn{margin-top:10px;}
     .lb-side{top:50px;right:10px;bottom:8px;width:min(470px,54cqw);} .lb-side>.lb-seg{margin:6px 6px 0;} .lb-scroll{padding:8px 12px 10px;} #lbSay{padding:6px 12px;font-size:15px;} .lb-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;} .lb-tile{font-size:14px;}
     #overlay-pause .lb-box{width:min(640px,calc(100cqw - 28px));display:grid;grid-template-columns:1fr min(220px,34cqw);gap:0 26px;} #overlay-pause h1,#pauseInfo{grid-column:1/3;} #pauseSettings{grid-row:3/5;} #overlay-pause .btn,#leaveBtn{align-self:start;}
     #overlay-end h1,#overlay-pause h1{font-size:44px;} #endPlace{font-size:28px;} .overlay .lb-box h2{font-size:16px;margin:2px 0 6px;} #endRows{font-size:16px;margin-bottom:8px;} #endRows li{padding:2px 0;} .lb-box .btn{margin-top:10px;min-height:48px;font-size:23px;} #overlay-pause .lb-ghost{margin:10px 0;}
@@ -327,7 +328,7 @@
   @container (orientation:portrait) and (max-width:900px){
     .lb-bar{height:96px;padding:6px 12px 0;flex-wrap:wrap;gap:0;align-content:flex-start;} .lb-logo{font-size:28px;height:44px;line-height:44px;} .lb-tabs{order:3;flex:0 0 100%;height:46px;} .lb-tabs button{flex:1;padding:0;font-size:20px;} .lb-tabs button[aria-selected=true]::after{bottom:4px;left:18%;right:18%;} #lbNew{top:8px;right:8px;}
     #lbPlay{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:10px;} .lb-plate,.lb-quests,.lb-go{position:static;width:auto;transform:none;} .lb-plate{justify-content:space-between;} .lb-plate b{font-size:24px;}
-    .lb-quests{padding:8px 14px;font-size:16px;} .lb-quests ol{margin:2px 0 0;} .lb-quests li{grid-template-columns:1fr 46px 74px;padding:3px 0;gap:1px 8px;} .lb-quests li span{order:1;} .lb-quests li small{order:2;font-size:15px;} .lb-quests li b{order:3;font-size:15px;text-align:right;} .lb-quests li .lb-xp{order:4;grid-column:1/-1;height:4px;} #lbNext{display:none;} #startBtn{height:72px;font-size:46px;}
+    .lb-quests{padding:8px 14px;font-size:16px;} .lb-quests ol{margin:2px 0 0;} .lb-quests li{grid-template-columns:1fr 46px 74px;padding:3px 0;gap:1px 8px;} .lb-quests li span{order:1;} .lb-quests li small{order:2;font-size:15px;} .lb-quests li b{order:3;font-size:15px;text-align:right;} .lb-quests li .lb-xp{order:4;grid-column:1/-1;height:4px;} #lbNext{display:none;} #startBtn{height:72px;font-size:46px;} .back #startBtn{font-size:36px;}
     .lb-side{left:10px;right:10px;top:auto;bottom:10px;width:auto;height:54%;} .lb-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;} .lb-tile{font-size:14px;} #lbStats b{font-size:23px;} #lbStats span{font-size:14px;} #lbLast li{grid-template-columns:58px 1fr auto 64px;font-size:15px;}
     #overlay-end.win{background:linear-gradient(0deg,rgba(20,13,7,.86),rgba(20,13,7,.7) 55%,transparent 75%);} #overlay-end.win::before{margin:auto;} #overlay-end.win::after{margin:0 0 10px;} .win .lb-box{margin:0 14px;} #overlay-end h1,#overlay-pause h1{font-size:60px;}
   }
@@ -432,6 +433,7 @@
       <div class="lb-seg" id="lbModes" role="group" aria-label="Difficulty"></div>
       <p id="lbNote"></p><p id="lbSearch" role="status"></p>
       <button type="button" id="startBtn">Play</button>
+      <button type="button" class="lb-ghost" id="againBtn" hidden>New match instead</button>
     </div>
   </div>
   <section class="lb-card lb-side" data-for="locker" aria-label="Locker" hidden>
@@ -759,7 +761,9 @@ scene.add(camera); // children of the camera only render when it is in the scene
 // pic.turn is 0, 1 (the picture's top at the right edge of the screen, phone turned to the left) or -1 (the other way round).
 // Everything that works with places in the picture asks pic, atX, atY and boxOf, never the window.
 const stageEl = document.getElementById('stage'), pic = { w:1, h:1, turn:0 }, TURN_STORE = 'bonebound-turn';
-let turnWish = 0; try { turnWish = clamp(Math.round(+localStorage.getItem(TURN_STORE)) || 0, -1, 1); } catch(err){}
+// A picture turned with 1 has "forward" where phones have their back swipe (from the left to the right), so -1 is the usual way.
+const TURN_CHOSEN = 'skyzando-turn-side'; let turnWish = 0;
+try { turnWish = clamp(Math.round(+localStorage.getItem(TURN_STORE)) || 0, -1, 1); if(turnWish>0 && !localStorage.getItem(TURN_CHOSEN)) turnWish = -1; } catch(err){}
 const atX = e=>pic.turn>0 ? e.clientY : pic.turn<0 ? pic.w-e.clientY : e.clientX;
 const atY = e=>pic.turn>0 ? pic.h-e.clientX : pic.turn<0 ? e.clientX : e.clientY;
 function boxOf(el){
@@ -5486,7 +5490,7 @@ function finishRun(won, left){ // counts the match once and says what it was wor
   profile.xp += gained; s.matches++; if(won) s.wins++; if(place<=10) s.top10++; s.elims += n('elim'); s.best = s.best ? Math.min(s.best,place) : place; s.most = Math.max(s.most,n('elim')); s.seconds += seconds; s.chests += n('chest'); s.damage += Math.round(n('damage'));
   profile.last.unshift({ place, elims:n('elim'), xp:gained, mode:profile.mode }); profile.last.length = Math.min(8,profile.last.length);
   const after = levelOf(profile.xp);
-  saveProfile(); clearTimeout(keepSoon); keepThere();
+  saveProfile(); clearTimeout(keepSoon); keepThere(); forgetMatch();
   return run.result = { won, place, seconds, elims:n('elim'), rows, gained, before, after, gifts:ALL_ITEMS.filter(o=>o.level>before.level && o.level<=after.level) };
 }
 
@@ -7753,6 +7757,7 @@ function animate(now){
       accumulator -= WORLD.fixedDt;
       steps++;
     }
+    keepMatchSoon(frameDt);
   }
 
   updateMist(idleTime, matchElapsed);
@@ -7887,6 +7892,7 @@ function askForMatch(e){
   if(e && e.detail>0) $('startBtn').blur(); // otherwise the space bar would press it again
   ensureAudio();
   if(lobby.search) return stopSearch();
+  if(lobby.back) return backToMatch();
   lobby.trial = null; wear();
   if(SEARCH_TIME<=0) return beginMatch();
   lobby.search = { t:0, joined:1+lobby.crowd }; showTab('play'); startEl.classList.add('searching'); blip(420,640,0.12,0.07);
@@ -7950,8 +7956,8 @@ function settingsInto(box){
   else if(touchMode && window.top===window && !navigator.standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)) box.append(make('div',{ class:'lb-hold' }, make('span',{},'Full screen'), make('small',{},'In Safari tap Share, then Add to Home Screen, and start the game from there. Your level starts again at 1 there.')));
   if(!document.body.matches('.touch.tall,.turned')) return; // only where the game has to turn the picture itself
   const side = pic.turn!==0, choice = (label,on,to)=>make('button',{ type:'button', 'aria-pressed':String(on), onclick:()=>turnPicture(to) }, label);
-  box.append(make('div',{ class:'lb-hold' }, make('span',{},'Screen'), make('div',{ class:'lb-seg', role:'group', 'aria-label':'How you hold the phone' }, choice('Upright',!side,0), choice('Sideways',side,turnWish || 1)),
-    side ? make('button',{ type:'button', class:'lb-ghost', onclick:()=>turnPicture(-turnWish) }, 'Upside down? Flip it') : make('small',{},'The wide picture, like a video. Works even when your phone is locked upright.')));
+  box.append(make('div',{ class:'lb-hold' }, make('span',{},'Screen'), make('div',{ class:'lb-seg', role:'group', 'aria-label':'How you hold the phone' }, choice('Upright',!side,0), choice('Sideways',side,turnWish || -1)),
+    side ? make('div',{ class:'lb-flip' }, make('small',{},pic.turn<0 ? 'The top of the phone goes on the right' : 'Pushing forward may close the game this way round'), make('button',{ type:'button', class:'lb-ghost', onclick:()=>turnPicture(-turnWish) }, 'Flip')) : make('small',{},'The wide picture, like a video. Works even when your phone is locked upright.')));
 }
 
 /* ---- a phone's browser hides its bars during a match, where it can and the player wants it ---- */
@@ -7967,10 +7973,10 @@ function showTurn(){
   if(paused) settingsInto($('pauseSettings')); if(lobby.on && lobby.tab==='controls') settingsInto($('lbSettings'));
 }
 function turnPicture(to){
-  turnWish = to; try { localStorage.setItem(TURN_STORE, String(to)); } catch(err){}
+  turnWish = to; try { localStorage.setItem(TURN_STORE, String(to)); localStorage.setItem(TURN_CHOSEN, '1'); } catch(err){}
   releaseTouches(); lobby.drag = null; fitView(); showTurn(); (startEl.querySelector('.lb-turn[data-turn="'+(pic.turn ? 0 : 1)+'"]')).focus({ preventScroll:true });
 }
-startEl.querySelectorAll('.lb-turn').forEach(b=>b.addEventListener('click', ()=>turnPicture(+b.dataset.turn && (turnWish || 1))));
+startEl.querySelectorAll('.lb-turn').forEach(b=>b.addEventListener('click', ()=>turnPicture(+b.dataset.turn && (turnWish || -1))));
 window.addEventListener('resize', showTurn); // after fitView: a phone or window that turned the page itself
 
 /* ---- little pictures: every item is photographed once, with you as the model ---- */
@@ -8027,6 +8033,7 @@ function showPlay(){
   if(next) box.replaceChildren(picture(next.kind,next.id,next.rarity), make('span',{}, make('small',{},`Reward at level ${next.level}`), make('b',{},next.name), make('small',{},KIND_NAMES[next.kind])));
   $('lbModes').replaceChildren(...Object.keys(MODES).map(m=>make('button',{ type:'button', 'aria-pressed':String(profile.mode===m), onclick:()=>{ profile.mode = m; saveProfile(true); showPlay(); blip(600); } }, MODES[m].name)));
   const m = MODES[profile.mode]; $('lbNote').textContent = m.note+(m.xp===1 ? '' : `, ${m.xp>1 ? '+' : '−'}${Math.round(Math.abs(m.xp-1)*100)}% XP`);
+  offerBack();
 }
 const KIND_NAMES = { outfit:'Outfit', chute:'Parachute', emote:'Emote' }, hexOf = n=>'#'+n.toString(16).padStart(6,'0');
 function tile(item, chosen, act, extra){ return make('button',{ type:'button', class:'lb-tile '+(item.rarity||'common')+(extra||''), 'aria-pressed':String(chosen), onclick:act }, picture(item.kind,item.id,item.rarity), make('span',{},item.name)); }
@@ -8083,6 +8090,111 @@ function showResult(r, killerName){
   $('endGifts').replaceChildren(...r.gifts.slice(0,4).map(o=>make('li',{ class:o.rarity }, picture(o.kind,o.id,o.rarity), make('span',{},o.name)))); $('endGifts').hidden = !r.gifts.length;
   endEl.style.display = 'flex'; startEl.style.display = pauseEl.style.display = 'none';
 }
+
+/* =======================================================================
+   STAYING IN THE MATCH
+   A phone has swipes of its own: back, home, notifications, pinching. A page can stop only some of them. What it can stop
+   is stopped here, and for the rest a running match is written down every few seconds, so that it can go on afterwards.
+======================================================================= */
+/* ---- a finger never pulls or pinches the page itself ---- */
+for(const type of ['gesturestart','gesturechange']) document.addEventListener(type, e=>e.preventDefault(), { passive:false });
+document.addEventListener('touchmove', e=>{ if(e.cancelable && (e.touches.length>1 || (playing() && !e.target.closest('.overlay')))) e.preventDefault(); }, { passive:false });
+
+/* ---- the browser's back swipe: the first one during a match does nothing, a second one right after it pauses ---- */
+let guarded = !!(history.state && history.state.inside), backAt = -9e9;
+function guardBack(){
+  if(guarded || !playing()) return;
+  guarded = true; try { history.pushState({ inside:1 }, ''); } catch(err){}
+}
+for(const type of ['pointerup','touchend','keyup']) window.addEventListener(type, guardBack, true); // browsers want a touch first
+window.addEventListener('popstate', e=>{
+  guarded = !!(e.state && e.state.inside); if(guarded) return;
+  if(!playing()){ history.back(); return; } // nothing to lose: really go back
+  const now = performance.now(); releaseTouches();
+  if(now-backAt<2500) pauseGame(); else pushKillfeed('Still in the match. Swipe back again to pause', 'quest');
+  backAt = now;
+});
+
+/* ---- writing the match down ---- */
+const MATCH_STORE = 'skyzando-match', MATCH_KIND = [1,NUM_CHESTS,NUM_BOTS,vehicles.length].join(), MATCH_KEEPS = 6*3600e3, TRAITS = ['style','reach','skill','nerve','hops','early','usesPads','drives','flies'];
+const r2 = n=>Math.round(n*100)/100, spotOf = p=>[r2(p.x),r2(p.y),r2(p.z)];
+const packItem = i=>i && { ...i, ammo:i.ammo===Infinity ? -1 : i.ammo }, openItem = i=>i && (i.ammo===-1 ? { ...i, ammo:Infinity } : i);
+const packFighter = f=>({ p:spotOf(f.position), yaw:r2(f.yaw), hp:r2(f.hp), shield:r2(f.shield), slot:f.activeSlot, inv:f.inventory.map(packItem), landed:r2(f.landedAt) });
+function packMatch(){
+  const flying = player.ride && !player.ride.onGround && player.ride.high>9;
+  return { kind:MATCH_KIND, at:Date.now(), t:r2(matchElapsed), crate:nextSupplyDropAt, end:mist.endCenter, mode:profile.mode, alive:aliveCount,
+    run:{ counts:run.counts, places:[...run.places], told:[...run.told] },
+    you:{ ...packFighter(player), pitch:r2(player.pitch), air:flying ? 'fall' : player.air, again:flying || player.again },
+    bots:bots.map(b=>b.alive ? { ...packFighter(b), ...(b.air ? { p:[b.spot.x,getGroundY(b.spot.x,b.spot.z),b.spot.z] } : {}), mind:TRAITS.map(k=>b.mind[k]) } : 0), names:bots.map(b=>b.name),
+    chests:chestObjs.map(c=>[...spotOf(c),r2(c.turn),RARITY_ORDER.indexOf(c.rarity),+c.opened]),
+    things:groundItems.map(g=>[...spotOf(g.mesh.position),packItem(g.item),g.leftBy||0]),
+    crates:supplyDrops.filter(d=>!d.opened).map(d=>[r2(d.x),r2(d.y),r2(d.z),d.rarity,+d.landed]),
+    rides:vehicles.map(v=>v.gone || v.wreck ? 0 : v.kind==='plane' && !v.onGround ? 1 : [...spotOf(v.pos),r2(v.yaw),r2(v.hp)]) };
+}
+let keepIn = 3;
+function keepMatch(){ // nothing is lost yet while everybody sits in the cargo plane, and nothing is left to lose after the end
+  if(!matchStarted || gameOver || run.result || !player.alive || player.air==='plane') return;
+  keepIn = 3; try { localStorage.setItem(MATCH_STORE, JSON.stringify(packMatch())); } catch(err){}
+}
+function forgetMatch(){ try { localStorage.removeItem(MATCH_STORE); } catch(err){} }
+function keptMatch(){
+  try { const s = JSON.parse(localStorage.getItem(MATCH_STORE)); if(s && s.kind===MATCH_KIND && Date.now()-s.at<MATCH_KEEPS && s.bots.some(b=>b)) return s; } catch(err){}
+  return null;
+}
+function keepMatchSoon(dt){ if((keepIn -= dt)<0) keepMatch(); }
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) keepMatch(); });
+window.addEventListener('pagehide', keepMatch);
+// a phone that runs short of memory takes the picture away: start the page again, the match is kept
+canvas.addEventListener('webglcontextlost', ()=>{ keepMatch(); setTimeout(function look(){
+  if(!renderer.getContext().isContextLost()) return; if(document.hidden) return setTimeout(look, 1000);
+  try { if(Date.now()-(+sessionStorage.getItem('skyzando-again')||0)<60000) return; sessionStorage.setItem('skyzando-again', Date.now()); } catch(err){ return; }
+  location.reload();
+}, 1500); });
+
+/* ---- and going on with it ---- */
+function continueMatch(s){
+  startMatch(); // builds a new match first, then everything is put where it was
+  flight.over = true; scene.remove(plane); disposeAll(plane); stopEngineSound();
+  profile.mode = s.mode; matchElapsed = s.t; nextSupplyDropAt = s.crate; mist.endCenter = s.end;
+  run.counts = s.run.counts; run.places = new Set(s.run.places); run.told = new Set(s.run.told);
+  while(groundItems.length) removeGroundItem(groundItems[0]);
+  for(const [x,y,z,item,by] of s.things){ const g = spawnGroundItem(new THREE.Vector3(x,y,z), openItem(item)); if(by) g.leftBy = by; }
+  s.chests.forEach(([x,y,z,turn,rarity,opened],i)=>{ const c = chestObjs[i]; Object.assign(c, { x, y, z, turn, rarity:RARITY_ORDER[rarity], opened:!!opened, lid:opened, house:houseAt(x,z) }); lieOn(x,y,z,turn,c.tilt); placeChest(c); chestHalos.setColorAt(i,new THREE.Color(RARITIES[c.rarity].color)); });
+  chestHalos.instanceColor.needsUpdate = true;
+  for(const [x,y,z,rarity,landed] of s.crates){
+    spawnSupplyDrop(); const d = supplyDrops.pop(); scene.remove(d.mesh); removeRarityRing(d.mesh.userData.ringEntry); disposeAll(d.mesh);
+    Object.assign(d, { x, y, z, rarity, landed:!!landed, mesh:makeSupplyDropMesh(rarity) }); d.loot.weaponRarity = rarity; d.mesh.position.set(x,y,z); scene.add(d.mesh); supplyDrops.push(d);
+    if(landed){ const c = d.mesh.userData.chute; d.mesh.remove(c); disposeAll(c); }
+  }
+  s.rides.forEach((r,i)=>{ const v = vehicles[i]; if(!r){ v.gone = true; return; } if(r===1) return; v.pos.set(r[0],r[1],r[2]); v.yaw = r[3]; v.hp = r[4]; restVehicle(v); });
+  const put = (f,o)=>{
+    f.position.set(...o.p); f.yaw = o.yaw; f.hp = o.hp; f.shield = o.shield; f.inventory = o.inv.map(openItem); f.activeSlot = o.slot; f.again = false;
+    f.rig.visible = f.rig.userData.shadowBlob.visible = true;
+  };
+  bots.forEach((b,i)=>{
+    const o = s.bots[i]; b.name = s.names[i];
+    if(!o){ b.alive = false; b.air = null; b.hp = 0; b.rig.visible = false; worldGroup.remove(b.rig, b.rig.userData.shadowBlob); return; }
+    put(b,o); TRAITS.forEach((k,n)=>{ b.mind[k] = o.mind[n]; }); landFighter(b); b.landedAt = o.landed;
+    const held = activeItem(b); if(held && held.kind==='weapon') setHeldWeaponVisual(b.rig, held.key);
+  });
+  aliveCount = 1+bots.filter(b=>b.alive).length;
+  put(player,s.you); player.pitch = s.you.pitch; Object.assign(chase, { dist:0, lift:0, state:null }); chase.lag.set(0,0,0);
+  if(s.you.air){ player.air = 'fall'; player.again = s.you.again; player.vy = -4; player.grounded = false; armed(player.rig,false); chase.dist = 9; chase.lift = 2; chase.state = 'fall'; }
+  else landFighter(player);
+  if(!player.air) player.landedAt = matchElapsed; // the same few safe seconds as after landing
+  refreshPlayerVisual(); killfeedEl.replaceChildren(); pushKillfeed('Welcome back', 'quest'); keepMatch();
+}
+function backToMatch(){
+  const s = lobby.back; lobby.back = null; ensureAudio(); lobby.trial = null; wear();
+  if(!touchMode) captureMouse(); else if(fillWish) fillScreen(true);
+  closeLobby(); startEl.style.display = 'none'; startEl.classList.remove('back'); continueMatch(s);
+}
+function offerBack(){ // in place of Play, when a match was cut off
+  const s = lobby.back, go = $('startBtn'); startEl.classList.toggle('back', !!s); $('lbModes').hidden = !!s; $('againBtn').hidden = !s; if(!lobby.search) go.textContent = s ? 'Back to your match' : 'Play';
+  if(s) $('lbNote').textContent = `${s.alive} of ${1+NUM_BOTS} still in, ${s.run.counts.elim||0} eliminated by you.${touchMode ? ' Swipes from the very edge of the screen belong to your phone, so keep your thumbs a little away from it.' : ''}`;
+}
+$('againBtn').addEventListener('click', ()=>{ lobby.back = null; forgetMatch(); showPlay(); });
+lobby.back = keptMatch();
 
 openLobby(); showRank(); showPlay(); showTab('play');
 document.getElementById('loading').style.display='none';
