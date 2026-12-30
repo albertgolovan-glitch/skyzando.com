@@ -1,11 +1,12 @@
 // the finished website in a browser, from a small web server, nothing else reachable: visit.js FOLDER desk|phone|iphone|nogl|slow OUT
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path'),zlib=require('zlib');
 const [,,dir,kind,out]=process.argv,types={html:'text/html; charset=utf-8',js:'text/javascript',json:'application/json',webp:'image/webp',jpg:'image/jpeg',png:'image/png',svg:'image/svg+xml',ico:'image/x-icon',woff2:'font/woff2',webmanifest:'application/manifest+json',txt:'text/plain'},asked={};
-const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';asked[u]=(asked[u]||0)+1;const f=path.join(dir,u);if(!f.startsWith(path.resolve(dir))&&!f.startsWith(dir)||!fs.existsSync(f)){asked['MISSING '+u]=1;r.writeHead(404,{'content-type':types.html});return r.end(fs.readFileSync(dir+'/404.html'))}
+const at=process.env.AT||''; // AT=/folder when the site lives in a folder of its address, as on GitHub
+const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';asked[u]=(asked[u]||0)+1;const f=path.join(dir,u);if(!f.startsWith(path.resolve(dir))&&!f.startsWith(dir)||!fs.existsSync(f)){asked['MISSING '+u]=1;r.writeHead(404,{'content-type':types.html});return r.end(fs.readFileSync(dir+at+'/404.html'))}
  const b=fs.readFileSync(f),e=f.split('.').pop(),tag='"'+b.length+'"',z=/html|js|json|svg|webmanifest|txt/.test(e);if(q.headers['if-none-match']===tag){r.writeHead(304);return r.end()}
  r.writeHead(200,{'content-type':types[e]||'application/octet-stream','cache-control':'public, max-age=0, must-revalidate',etag:tag,...(z?{'content-encoding':'gzip'}:{})});r.end(z?zlib.gzipSync(b):b)});
 const ok=(n,v,x='')=>console.log(v?'ok  ':'FAIL',n,x);
-srv.listen(0,'127.0.0.1',async()=>{try{const home='http://localhost:'+srv.address().port+'/',phone=kind!=='desk'&&kind!=='nogl';
+srv.listen(0,'127.0.0.1',async()=>{try{const home='http://localhost:'+srv.address().port+at+'/',phone=kind!=='desk'&&kind!=='nogl';
  const b=await chromium.launch({args:kind==='nogl'?['--disable-gpu','--disable-webgl','--disable-3d-apis','--disable-software-rasterizer']:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});
  const c=await b.newContext({viewport:phone?{width:390,height:720}:{width:1200,height:700},hasTouch:phone,isMobile:phone,...(kind==='iphone'?{userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1'}:{})});
  const away=[],errs=[];await c.route(u=>u.hostname!=='localhost',r=>{away.push(r.request().url());r.abort()});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(/error|warning/.test(m.type()))errs.push(m.type()+': '+m.text().slice(0,200))});
@@ -19,7 +20,7 @@ srv.listen(0,'127.0.0.1',async()=>{try{const home='http://localhost:'+srv.addres
  await wait(1200);ok('bots are counted right',(await p.textContent('#lbNote')).startsWith('29 bots'));if(out)await p.screenshot({path:out+'-lobby.png'});
  await press('[data-tab=career]');await wait(300);ok('saving is explained',(await p.textContent('#lbSaved'))==='Your progress is saved in this browser.');
  await press('[data-tab=controls]');await wait(300);console.log('settings:',(await p.innerText('#lbSettings')).replace(/\s+/g,' '));if(out)await p.screenshot({path:out+'-settings.png'});
- if(kind==='slow'){console.log(JSON.stringify(asked));ok('nothing loaded twice',Object.values(asked).every(n=>n===1));ok('nothing from elsewhere',!away.length,away.join(' '));console.log('errors',errs.slice(0,5));await b.close();return srv.close()}
+ if(kind==='slow'){console.log(JSON.stringify(asked));ok('nothing missing',!Object.keys(asked).some(k=>k.startsWith('MISSING')));ok('nothing loaded twice',Object.values(asked).every(n=>n===1));ok('nothing from elsewhere',!away.length,away.join(' '));console.log('errors',errs.slice(0,5));await b.close();return srv.close()}
  await press('[data-tab=play]');await wait(300);await press('#startBtn');await wait(900);const full=await p.evaluate(()=>!!document.fullscreenElement);
  if(kind==='phone')ok('full screen with Play',full);else ok('no full screen by itself',!full);
  await p.waitForFunction(()=>document.body.classList.contains('playing'),null,{timeout:40000,polling:200});ok('the match runs',true);await wait(2500);if(out)await p.screenshot({path:out+'-match.png'});

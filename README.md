@@ -31,6 +31,18 @@ packed). To get the right address into the preview picture and the "page not fou
 python3 site/make.py build/index.html people build/my-site https://example.com
 ```
 
+## The website on GitHub
+
+The finished website is in the branch `gh-pages`, and GitHub Pages shows it at
+<https://albertgolovan-glitch.github.io/skyzando.com/> once it is turned on under Settings, Pages. A change to the game
+reaches the website only when the site is made again and put into that branch:
+
+```bash
+python3 site/make.py build/index.html people build/pages https://albertgolovan-glitch.github.io/skyzando.com
+```
+
+With an own domain, make it with that address instead.
+
 ## What is where
 
 | Folder | What it holds |
