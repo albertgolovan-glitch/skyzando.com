@@ -34,8 +34,8 @@ python3 site/make.py build/index.html people build/my-site https://example.com
 ## The website on GitHub
 
 The finished website is in the branch `gh-pages`, and GitHub Pages shows it at
-<https://albertgolovan-glitch.github.io/skyzando.com/> once it is turned on under Settings, Pages. A change to the game
-reaches the website only when the site is made again and put into that branch:
+<https://albertgolovan-glitch.github.io/skyzando.com/>. A change to the game reaches the website only when the site is made
+again and put into that branch:
 
 ```bash
 python3 site/make.py build/index.html people build/pages https://albertgolovan-glitch.github.io/skyzando.com
@@ -64,6 +64,12 @@ npm test
 ```
 
 The results are in `build/reg`. To run only some of them, name them: `bash test/all.sh 't1|layout'`.
+
+To visit the real website like a player (`desk`, `phone`, `iphone` or `slow`):
+
+```bash
+SITE=https://albertgolovan-glitch.github.io/skyzando.com/ node test/visit.js - iphone
+```
 
 ## Good to know when changing the game
 
