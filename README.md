@@ -43,6 +43,15 @@ python3 site/make.py build/index.html people build/pages https://albertgolovan-g
 
 With an own domain, make it with that address instead.
 
+## The website on Cloudflare
+
+Cloudflare is connected to this repository. After every push to `main` it runs `npx wrangler deploy`, which makes the site and
+puts it online as described in `wrangler.jsonc`. To try that without putting anything online:
+
+```bash
+npx wrangler deploy --dry-run
+```
+
 ## What is where
 
 | Folder | What it holds |
